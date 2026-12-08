@@ -196,6 +196,13 @@ code {
 .rangee p { color: var(--second); font-size: 0.93rem; margin-bottom: 8px; }
 .rangee .annee { align-self: start; padding-top: 4px; }
 .rangee:hover h3 { color: var(--accent); }
+.apropos {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 48px;
+  align-items: start;
+}
+.apropos .corps h3:first-child { margin-top: 0; }
 .sans-image { margin-top: 0; }
 .sans-image .rangee { grid-template-columns: 1fr auto; }
 
@@ -470,7 +477,7 @@ code {
 /* ---------- écrans étroits ---------- */
 
 @media (max-width: 900px) {
-  .intro, .une, .projet-tete, .colonnes { grid-template-columns: 1fr; gap: 28px; }
+  .intro, .une, .projet-tete, .colonnes, .apropos { grid-template-columns: 1fr; gap: 28px; }
   .intro { padding: 56px 0 48px; }
   .article { grid-template-columns: 1fr; gap: 18px; }
   .rangee { grid-template-columns: 140px 1fr; }
