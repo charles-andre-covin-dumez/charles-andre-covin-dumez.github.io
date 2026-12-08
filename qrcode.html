@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de QR code · Charles</title>
+<meta name="description" content="Logiciel Java de génération de QR code avec export PDF personnalisé, réalisé en BTS SIO SLAM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="cadre">
+    <a class="marque" href="index.html">Charles</a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Projets</a>
+      <a href="tp.html">TP</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="perso.html">À côté</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cadre">
+
+  <p class="fil"><a href="index.html">Projets</a> / Générateur de QR code</p>
+
+  <div class="projet-tete">
+    <div>
+      <h1>Générateur de QR code</h1>
+      <p class="chapo">Un logiciel de bureau : on saisit un lien, un texte, une adresse mail ou un numéro, il produit le QR code et une affiche PDF prête à imprimer.</p>
+    </div>
+    <dl class="fiche">
+      <div><dt>Cadre</dt><dd>TP de programmation Java, en deux parties</dd></div>
+      <div><dt>Période</dt><dd>Septembre à octobre 2026</dd></div>
+      <div><dt>Architecture</dt><dd>MVC : modèle, vue, contrôleur</dd></div>
+      <div><dt>Technique</dt><dd>Java, Swing, Maven, ZXing, iText, Gson, JUnit 5</dd></div>
+    </dl>
+  </div>
+
+  <figure class="grande">
+    <a class="zoom" href="images/grand/qr-style.jpg"><img src="images/qr-style.jpg" alt="Onglet Style : police, tailles et couleurs à gauche, aperçu du QR code à droite" width="1200" height="750"></a>
+    <figcaption>L'onglet Style. L'aperçu se met à jour à chaque réglage.</figcaption>
+  </figure>
+
+  <section class="article">
+    <h2><span class="num">01</span>Ce qu'il fait</h2>
+    <div class="corps">
+      <ul class="liste">
+        <li>Quatre types de contenu : texte, lien, adresse mail, numéro de téléphone. Le contenu est mis au bon format avant l'encodage.</li>
+        <li>Export PDF : titre, police standard ou fichier <code>.ttf</code> personnel, tailles, couleurs, images placées autour du QR code.</li>
+        <li>Profils de style enregistrés pour les réutiliser, projets sauvegardés dans des fichiers <code>.qrproj</code>.</li>
+        <li>Une couleur trop claire pour être scannée est refusée, avec un message.</li>
+      </ul>
+      <div class="galerie">
+        <figure>
+          <a class="zoom" href="images/grand/qr-contenu.jpg"><img src="images/qr-contenu.jpg" alt="Onglet Contenu avec le titre du PDF, le type Lien et l'adresse" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Onglet Contenu.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/qr-images.jpg"><img src="images/qr-images.jpg" alt="Onglet Images pour placer un logo" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Onglet Images : emplacement, alignement, largeur.</figcaption>
+        </figure>
+        <figure class="large">
+          <a class="zoom" href="images/grand/qr-pdf.jpg"><img src="images/qr-pdf.jpg" alt="Page PDF exportée avec un titre, un logo et le QR code" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Le PDF exporté.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">02</span>Architecture</h2>
+    <div class="corps">
+      <p>Le code est séparé en trois couches. La vue ne fait qu'afficher et transmettre les clics ; le contrôleur décide quoi faire ; le modèle génère le QR code, construit le PDF et lit ou écrit les fichiers. Comme le modèle ne connaît pas la fenêtre, il se teste sans l'ouvrir.</p>
+      <table class="tableau">
+        <thead><tr><th>Couche</th><th>Classes principales</th></tr></thead>
+        <tbody>
+          <tr><td>Modèle</td><td><code>GenerateurQrCode</code>, <code>GenerateurPdf</code>, <code>FormateurContenu</code>, <code>Sauvegarde</code>, <code>GestionProfils</code></td></tr>
+          <tr><td>Vue</td><td><code>FrmQrCode</code></td></tr>
+          <tr><td>Contrôleur</td><td><code>Controle</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">03</span>Problèmes résolus</h2>
+    <div class="corps">
+      <h3>Un PDF à moitié écrit</h3>
+      <p>Si une erreur survenait pendant l'export, un fichier incomplet restait sur le disque. Le PDF est maintenant construit en mémoire et écrit d'un seul coup à la fin : en cas d'erreur, aucun fichier n'est créé. Un test le vérifie.</p>
+      <h3>Une fenêtre figée</h3>
+      <p>Avec des images et une police à intégrer, l'export prenait du temps et bloquait l'interface. Il passe par un <code>SwingWorker</code> : le travail se fait en arrière-plan, le résultat revient ensuite à la fenêtre.</p>
+      <h3>Un mauvais fichier accepté sans erreur</h3>
+      <p>Gson remplit un objet avec ce qu'il trouve, sans rien vérifier : un profil ouvert comme projet donnait un projet vide. Chaque fichier porte désormais un champ <code>format</code>, et toutes les valeurs sont validées après la lecture.</p>
+      <h3>Des accents perdus</h3>
+      <p>Une police personnelle est intégrée au PDF en Unicode. Sans ça, les accents pouvaient disparaître sur une autre machine.</p>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">04</span>Tests</h2>
+    <div class="corps">
+      <pre class="console"><span class="c">&gt; mvn test</span>
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0 -- in modele.SauvegardeTest
+<span class="ok">[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0</span>
+[INFO] BUILD SUCCESS</pre>
+      <p>51 tests unitaires couvrent le formatage du contenu, la génération, l'export PDF et la sauvegarde. La documentation du code est générée en Javadoc.</p>
+      <p class="retenu"><b>Retenu</b> Séparer les couches dès le départ. La deuxième partie du TP a ajouté polices, images et sauvegarde sans toucher à la façon dont la fenêtre parle au modèle.</p>
+    </div>
+  </section>
+
+  <nav class="suivant" aria-label="Projets">
+    <a href="lpfh.html"><span>Projet précédent</span><b>Pré-admission en clinique</b></a>
+    <a href="gestmat.html"><span>Projet suivant</span><b>GestMat</b></a>
+  </nav>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <span>Charles · BTS SIO SLAM</span>
+    <ul>
+      <li><a href="https://github.com/cacdcapij-pixel">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

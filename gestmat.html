@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GestMat · Charles</title>
+<meta name="description" content="Application Symfony de prêt de matériel, bilan du module Symfony en BTS SIO SLAM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="cadre">
+    <a class="marque" href="index.html">Charles</a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Projets</a>
+      <a href="tp.html">TP</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="perso.html">À côté</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cadre">
+
+  <p class="fil"><a href="index.html">Projets</a> / GestMat</p>
+
+  <div class="projet-tete">
+    <div>
+      <h1>GestMat, prêt de matériel</h1>
+      <p class="chapo">Le catalogue du matériel que le lycée prête : ordinateurs, vidéoprojecteurs, caméras, kits Arduino. Chaque objet a une référence, une catégorie et une date d'achat.</p>
+    </div>
+    <dl class="fiche">
+      <div><dt>Cadre</dt><dd>Bilan du module Symfony, évalué sur le dépôt Git</dd></div>
+      <div><dt>Période</dt><dd>Décembre 2026</dd></div>
+      <div><dt>Technique</dt><dd>Symfony, Doctrine, Twig, MariaDB, Bootstrap</dd></div>
+    </dl>
+  </div>
+
+  <figure class="grande">
+    <a class="zoom" href="images/grand/gm-liste.jpg"><img src="images/gm-liste.jpg" alt="Catalogue du matériel avec recherche par nom" width="1200" height="750"></a>
+    <figcaption>Le catalogue, trié par nom, avec la recherche.</figcaption>
+  </figure>
+
+  <section class="article">
+    <h2><span class="num">01</span>Fonctionnalités</h2>
+    <div class="corps">
+      <ul class="liste">
+        <li>Ajouter, consulter, modifier et supprimer un matériel ou une catégorie.</li>
+        <li>Rechercher un matériel par son nom, voir tout le matériel d'une catégorie.</li>
+        <li>Données d'exemple chargées par des fixtures : 12 matériels dans 4 catégories.</li>
+      </ul>
+      <div class="galerie trois">
+        <figure>
+          <a class="zoom" href="images/grand/gm-fiche.jpg"><img src="images/gm-fiche.jpg" alt="Fiche d'un ordinateur portable" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Fiche d'un matériel.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/gm-form.jpg"><img src="images/gm-form.jpg" alt="Formulaire d'ajout d'un matériel" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Formulaire d'ajout.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/gm-cat.jpg"><img src="images/gm-cat.jpg" alt="Liste des catégories" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Les catégories.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">02</span>Règles de saisie</h2>
+    <div class="corps">
+      <p>Les contrôles sont déclarés sur les entités, donc appliqués quel que soit le formulaire qui les utilise.</p>
+      <table class="tableau">
+        <thead><tr><th>Champ</th><th>Règle</th></tr></thead>
+        <tbody>
+          <tr><td>Référence</td><td>Unique, au format <code>MAT-0000</code></td></tr>
+          <tr><td>Date d'achat</td><td>Facultative, jamais dans le futur</td></tr>
+          <tr><td>Catégorie</td><td>Obligatoire, nom unique</td></tr>
+          <tr><td>Nom</td><td>Obligatoire, 100 caractères au plus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">03</span>Organisation</h2>
+    <div class="corps">
+      <p>Deux entités Doctrine liées, <code>Categorie</code> et <code>Materiel</code>, une migration par évolution du schéma, une requête de recherche écrite dans le repository plutôt que dans le contrôleur. Les routes sont déclarées directement sur les contrôleurs.</p>
+      <p>Seul le dépôt Git était évalué : l'historique des commits devait raconter la progression, partie par partie.</p>
+      <p class="retenu"><b>Retenu</b> Laisser le framework faire son travail. Symfony génère le CRUD ; mon travail est de poser les bonnes règles sur les données.</p>
+    </div>
+  </section>
+
+  <nav class="suivant" aria-label="Projets">
+    <a href="qrcode.html"><span>Projet précédent</span><b>Générateur de QR code</b></a>
+    <a href="clinique.html"><span>Projet suivant</span><b>Site de clinique</b></a>
+  </nav>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <span>Charles · BTS SIO SLAM</span>
+    <ul>
+      <li><a href="https://github.com/cacdcapij-pixel">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

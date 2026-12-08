@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À côté des cours · Charles</title>
+<meta name="description" content="Projets personnels de Charles, menés en dehors du BTS SIO : applications, jeux et visuels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="cadre">
+    <a class="marque" href="index.html">Charles</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Projets</a>
+      <a href="tp.html">TP</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="perso.html" aria-current="page">À côté</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cadre">
+
+  <div class="projet-tete">
+    <div>
+      <h1>À côté des cours</h1>
+      <p class="chapo">Ce que je développe sur mon temps libre : des applications, des jeux, des outils d'IA qui tournent en local.</p>
+    </div>
+  </div>
+
+  <section class="article">
+    <h2><span class="num">01</span>Applications</h2>
+    <div class="corps">
+      <article class="app">
+        <div class="app-tete"><h3>Fidélité Pizza</h3><span class="annee">2026</span></div>
+        <p>Application web de carte de fidélité pour une pizzeria. Comptes clients protégés par session, réinitialisation du mot de passe par jeton envoyé par courriel, petite API interne. La documentation et le consentement RGPD sont générés en PDF par un script Python.</p>
+        <p class="retenu"><b>Retenu</b> Concevoir le schéma de base avant le code, et traiter la sécurité des comptes dès le départ.</p>
+        <ul class="tech"><li>PHP</li><li>MySQL</li><li>Python</li></ul>
+      </article>
+      <article class="app">
+        <div class="app-tete"><h3>Mémoire pour IA locale</h3><span class="annee">2026</span></div>
+        <p>Module qui donne une mémoire à long terme à un modèle de langage tournant sur la machine. Il stocke tout, mais ne renvoie au modèle que les cinq souvenirs liés à la question, grâce à une recherche hybride : sens (embeddings) et mots exacts (BM25), fusionnés par rang. Aucune dépendance externe, 31 tests.</p>
+        <p class="retenu"><b>Retenu</b> Mesurer avant de choisir. Le premier modèle semblait marcher, mais l'écart entre ses deux meilleures réponses montrait qu'il classait presque au hasard en français.</p>
+        <ul class="tech"><li>Python</li><li>Ollama</li></ul>
+      </article>
+      <article class="app">
+        <div class="app-tete"><h3>Relay</h3><span class="annee">2026</span></div>
+        <p>Pont entre un téléphone Android et un PC Windows, entièrement en réseau local, sans compte ni cloud : fichiers dans les deux sens, presse-papier partagé, notifications du téléphone sur le PC. Connexion chiffrée avec certificats épinglés, appairage par QR code.</p>
+        <p class="retenu"><b>Retenu</b> Écrire le protocole commun avant les deux applications.</p>
+        <ul class="tech"><li>TypeScript</li><li>Electron</li><li>Kotlin</li><li>Compose</li></ul>
+      </article>
+      <div class="colonnes app">
+        <div>
+          <h3>Jarvis</h3>
+          <p>Assistant conversationnel avec mémoire, plusieurs conversations et bascule entre un modèle local et un modèle en ligne.</p>
+          <ul class="tech"><li>Python</li><li>Flask</li></ul>
+        </div>
+        <div>
+          <h3>VPet</h3>
+          <p>Compagnon de bureau animé qui réagit à l'activité : musique, inactivité, plein écran, batterie.</p>
+          <ul class="tech"><li>Python</li><li>PySide6</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">02</span>Jeux et visuels</h2>
+    <div class="corps">
+      <figure>
+        <a class="zoom" href="images/agenthq.jpg"><img src="images/agenthq.jpg" alt="Tableau de bord Agent HQ en pixel art : quatre agents, file d'attente et journal d'événements" loading="lazy" width="1200" height="750"></a>
+        <figcaption class="app-tete" style="margin-top:14px"><h3>Agent HQ</h3><span class="annee">2026</span></figcaption>
+        <p style="margin-top:8px;color:var(--second)">Un orchestrateur découpe une demande et la confie à quatre agents spécialisés, jusqu'à trois en parallèle. Le tableau de bord suit chaque tâche en direct.</p>
+      </figure>
+      <div class="grille">
+        <figure>
+          <a class="zoom" href="images/front1914.jpg"><img src="images/front1914.jpg" alt="Carte de l'Europe de Front 1914 avec le menu d'ordres ouvert" loading="lazy" width="1200" height="750"></a>
+          <figcaption><h3>Front 1914</h3><p>Stratégie sur une Europe stylisée : neuf puissances, économie de guerre, diplomatie avec l'ordinateur.</p><ul class="tech"><li>JavaScript</li><li>Canvas</li></ul></figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/lumo.jpg"><img src="images/lumo.jpg" alt="Écran titre du jeu Lumo et les éclats perdus" loading="lazy" width="1200" height="750"></a>
+          <figcaption><h3>Lumo et les éclats perdus</h3><p>Plateformer 2D en pixel art. Graphismes, police et sons générés par le code.</p><ul class="tech"><li>TypeScript</li><li>Phaser 3</li></ul></figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/corps.jpg"><img src="images/corps.jpg" alt="Squelette en fil de fer de l'Atlas du corps" loading="lazy" width="1200" height="750"></a>
+          <figcaption><h3>Atlas du corps</h3><p>Squelette, vaisseaux et nerfs en 3D, avec une projection en perspective écrite à la main.</p><ul class="tech"><li>JavaScript</li><li>Canvas</li></ul></figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/paper.jpg"><img src="images/paper.jpg" alt="Écran d'accueil de Paper Néon" loading="lazy" width="1200" height="750"></a>
+          <figcaption><h3>Paper Néon</h3><p>Jeu de conquête de territoire contre huit adversaires pilotés par l'ordinateur.</p><ul class="tech"><li>JavaScript</li><li>Canvas</li></ul></figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/galaxie.jpg"><img src="images/galaxie.jpg" alt="Icosaèdre lumineux au centre d'une galaxie" loading="lazy" width="1200" height="750"></a>
+          <figcaption><h3>Fonds d'écran animés</h3><p>Fonds réactifs au son, et un tableau de bord sur deux écrans relié à un pont Node local.</p><ul class="tech"><li>JavaScript</li><li>Node.js</li></ul></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <span>Charles · BTS SIO SLAM</span>
+    <ul>
+      <li><a href="https://github.com/cacdcapij-pixel">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

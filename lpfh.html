@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pré-admission en clinique · Charles</title>
+<meta name="description" content="Application web de pré-admission des patients pour une clinique, projet de groupe en BTS SIO SLAM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="cadre">
+    <a class="marque" href="index.html">Charles</a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Projets</a>
+      <a href="tp.html">TP</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="perso.html">À côté</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cadre">
+
+  <p class="fil"><a href="index.html">Projets</a> / Pré-admission en clinique</p>
+
+  <div class="projet-tete">
+    <div>
+      <h1>Pré-admission en clinique</h1>
+      <p class="chapo">Une application web qui remplace le dossier papier de pré-admission : chaque métier de la clinique y voit ce qui le concerne, et rien d'autre.</p>
+    </div>
+    <dl class="fiche">
+      <div><dt>Cadre</dt><dd>Atelier de professionnalisation, groupe 7</dd></div>
+      <div><dt>Période</dt><dd>Septembre à décembre 2026</dd></div>
+      <div><dt>Méthode</dt><dd>Scrum : sprints, user stories, product owner</dd></div>
+      <div><dt>Technique</dt><dd>PHP, MariaDB 10.11, Git, HTML/CSS</dd></div>
+    </dl>
+  </div>
+
+  <figure class="grande">
+    <a class="zoom" href="images/grand/lpfh-occupation.jpg"><img src="images/lpfh-occupation.jpg" alt="Taux d'occupation des chambres par service, avec un tableau et des barres de progression" width="1200" height="750"></a>
+    <figcaption>Taux d'occupation des chambres, réservé au département administratif. Aucun nom de patient n'y apparaît.</figcaption>
+  </figure>
+
+  <section class="article">
+    <h2><span class="num">01</span>Le besoin</h2>
+    <div class="corps">
+      <p>Avant une hospitalisation, la clinique doit réunir l'identité du patient, sa couverture sociale et un avis médical. Ces informations passent entre plusieurs services, et certaines sont des données de santé que la loi protège : une secrétaire n'a pas à lire les antécédents d'un patient.</p>
+      <p>Nous avons d'abord écrit les user stories, le modèle conceptuel de données et le dictionnaire de données, puis des maquettes HTML pour chaque profil. Les points flous ont été posés par écrit au product owner, par exemple : « le département administratif voit-il le motif d'hospitalisation ? Donnée médicale ou administrative ? »</p>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">02</span>Cinq profils, cinq écrans</h2>
+    <div class="corps">
+      <table class="tableau">
+        <thead><tr><th>Profil</th><th>Ce qu'il fait dans l'application</th></tr></thead>
+        <tbody>
+          <tr><td>Secrétaire médicale</td><td>Crée la pré-admission : identité, coordonnées, motif, couverture. Ne voit que son service.</td></tr>
+          <tr><td>Médecin</td><td>Remplit le volet médical : antécédents, allergies, traitements, avis pré-opératoire.</td></tr>
+          <tr><td>Chef de service</td><td>Médecin avec un profil en plus. Choisit à la connexion avec lequel il travaille.</td></tr>
+          <tr><td>Administratif</td><td>Valide ou refuse la prise en charge, suit le taux d'occupation, exporte en CSV.</td></tr>
+          <tr><td>Informaticien</td><td>Gère les comptes et les habilitations, consulte le journal d'audit.</td></tr>
+        </tbody>
+      </table>
+      <div class="galerie">
+        <figure>
+          <a class="zoom" href="images/grand/lpfh-accueil.jpg"><img src="images/lpfh-accueil.jpg" alt="Accueil de la secrétaire : deux écrans accessibles, six écrans hachurés" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Accueil d'une secrétaire. Les écrans des autres profils restent visibles mais hachurés.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/lpfh-profil.jpg"><img src="images/lpfh-profil.jpg" alt="Choix du profil Médecin ou Chef de service" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Un chef de service choisit son profil. Ses droits sont ceux du profil actif, jamais la somme des deux.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">03</span>Les écrans</h2>
+    <div class="corps">
+      <p>Les maquettes ont servi de base à l'intégration. Chaque capture renvoie à la user story qu'elle couvre.</p>
+      <div class="galerie">
+        <figure>
+          <a class="zoom" href="images/grand/lpfh-creation.jpg"><img src="images/lpfh-creation.jpg" alt="Formulaire de création d'une pré-admission en cinq étapes" width="1200" height="750" loading="lazy"></a>
+          <figcaption>US-02 · création d'une pré-admission. Le volet médical est masqué pour la secrétaire.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/lpfh-volet.jpg"><img src="images/lpfh-volet.jpg" alt="Volet médical avec antécédents et allergies" width="1200" height="750" loading="lazy"></a>
+          <figcaption>US-05 · volet médical. Les allergies viennent d'un référentiel plutôt que d'un texte libre.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/lpfh-validation.jpg"><img src="images/lpfh-validation.jpg" alt="Validation de la prise en charge avec contrôle de la mutuelle" width="1200" height="750" loading="lazy"></a>
+          <figcaption>US-08 · validation de la prise en charge, bloquée si la mutuelle n'est plus valide à la date d'hospitalisation.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/lpfh-comptes.jpg"><img src="images/lpfh-comptes.jpg" alt="Gestion des comptes utilisateurs par l'informaticien" width="1200" height="750" loading="lazy"></a>
+          <figcaption>US-10 · comptes et habilitations : actif, suspendu, désactivé.</figcaption>
+        </figure>
+      </div>
+      <p class="meta-ligne">Patients et personnel fictifs, issus du jeu d'essai.</p>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">04</span>Sécurité et RGPD</h2>
+    <div class="corps">
+      <ul class="liste">
+        <li>Une seule table des droits dans le code. Chaque page vérifie le profil, y compris quand on tape l'adresse à la main : un refus renvoie une erreur 403.</li>
+        <li>L'utilisateur est relu en base à chaque clic. Si l'informaticien suspend un compte, la session s'arrête tout de suite.</li>
+        <li>Mots de passe hachés en bcrypt, requêtes préparées, jeton CSRF, sorties échappées.</li>
+        <li>Toute consultation ou modification d'un dossier est inscrite dans un journal d'audit, exportable pour le délégué à la protection des données.</li>
+        <li>Un seul message pour tous les refus de connexion, pour ne pas révéler si un identifiant existe.</li>
+      </ul>
+      <figure>
+        <a class="zoom" href="images/grand/lpfh-403.jpg"><img class="capture" src="images/lpfh-403.jpg" alt="Message Accès refusé 403" width="1200" height="240" loading="lazy"></a>
+        <figcaption>Une secrétaire tente d'ouvrir la gestion des comptes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">05</span>Base de données</h2>
+    <div class="corps">
+      <p>La base est construite par des scripts SQL numérotés, joués dans l'ordre : structure, jeu d'essai, volet médical, validation, chambres et séjours, journal d'audit. Le taux d'occupation se calcule sur les séjours réels, pas sur les pré-admissions.</p>
+      <p>Le développement se fait sur MariaDB 10.11, la même version que le serveur de déploiement, et non sur celle de WAMP. La version 11.4 crée ses tables avec un classement de caractères que la 10.11 ne connaît pas : un export fait sur WAMP aurait échoué à l'import chez la clinique.</p>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">06</span>Recette</h2>
+    <div class="corps">
+      <div class="chiffres">
+        <div><b>8</b><span>fiches de recette</span></div>
+        <div><b>64</b><span>tests automatiques</span></div>
+        <div><b>14</b><span>comptes de test</span></div>
+      </div>
+      <p>Chaque fonctionnalité a sa fiche : connexion, création, volet médical, prise en charge, occupation, comptes, audit, matrice des droits. Une page de recette joue 64 tests d'un coup. Les résultats attendus sont écrits à la main à partir de la matrice des rôles, et non recopiés du code : sinon, une erreur dans les droits se retrouverait aussi dans le test, qui passerait quand même.</p>
+      <p>Quatre comptes de test doivent être refusés : désactivé, suspendu, révoqué, expiré. Un refus attendu se teste autant qu'un accès.</p>
+      <p class="retenu"><b>Retenu</b> Partir du besoin, pas du code : user stories, modèle de données et maquettes passent avant la première ligne de PHP.</p>
+    </div>
+  </section>
+
+  <nav class="suivant" aria-label="Projets">
+    <a href="index.html"><span>←</span><b>Tous les projets</b></a>
+    <a href="qrcode.html"><span>Projet suivant</span><b>Générateur de QR code</b></a>
+  </nav>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <span>Charles · BTS SIO SLAM</span>
+    <ul>
+      <li><a href="https://github.com/cacdcapij-pixel">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

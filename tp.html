@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travaux pratiques · Charles</title>
+<meta name="description" content="Travaux pratiques de BTS SIO SLAM : Symfony, tests JUnit, attaque de l'homme du milieu et TLS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="cadre">
+    <a class="marque" href="index.html">Charles</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Projets</a>
+      <a href="tp.html" aria-current="page">TP</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="perso.html">À côté</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cadre">
+
+  <div class="projet-tete">
+    <div>
+      <h1>Travaux pratiques</h1>
+      <p class="chapo">Des exercices plus courts que les projets, chacun centré sur une notion : un framework, les tests, la sécurité réseau.</p>
+    </div>
+  </div>
+
+  <section class="article">
+    <h2><span class="num">01</span>Bibliothèque en Symfony</h2>
+    <div class="corps">
+      <p>Une même application de bibliothèque, enrichie à chaque séance du TP 3 au TP 8 : 86 livres, leurs auteurs et leurs genres.</p>
+      <table class="tableau">
+        <thead><tr><th>TP</th><th>Notion</th></tr></thead>
+        <tbody>
+          <tr><td>3</td><td>Routes et contrôleurs, réponses JSON, redirections, page 404</td></tr>
+          <tr><td>4</td><td>Gabarits Twig</td></tr>
+          <tr><td>5</td><td>Entités Doctrine et base de données</td></tr>
+          <tr><td>6</td><td>Relations entre entités et requêtes : recherche, pagination</td></tr>
+          <tr><td>7</td><td>Formulaires et CRUD complet</td></tr>
+          <tr><td>8</td><td>Comptes, connexion et trois niveaux de droits : lecteur, bibliothécaire, administrateur</td></tr>
+        </tbody>
+      </table>
+      <div class="galerie trois">
+        <figure>
+          <a class="zoom" href="images/grand/bi-livres.jpg"><img src="images/bi-livres.jpg" alt="Liste des livres avec recherche et pagination" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Catalogue paginé.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/bi-livre.jpg"><img src="images/bi-livre.jpg" alt="Fiche du livre Dune" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Fiche d'un livre.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="images/grand/bi-login.jpg"><img src="images/bi-login.jpg" alt="Formulaire de connexion" width="1200" height="750" loading="lazy"></a>
+          <figcaption>Connexion, avec « se souvenir de moi ».</figcaption>
+        </figure>
+      </div>
+      <h3>Tester les attaques</h3>
+      <ul class="liste">
+        <li><b>XSS</b> : un résumé contenant <code>&lt;script&gt;</code> s'affiche comme du texte, parce que Twig échappe tout ce qu'il affiche.</li>
+        <li><b>CSRF</b> : un formulaire de connexion envoyé sans jeton est refusé.</li>
+        <li><b>Injection SQL</b> : <code>' OR 1=1 --</code> ne trouve aucun livre, la saisie part en paramètre et n'est jamais collée dans la requête.</li>
+        <li><b>Force brute</b> : après 5 échecs, la connexion est bloquée une minute pour ce compte.</li>
+        <li><b>Bouton masqué</b> : un lecteur qui tape l'adresse du formulaire à la main reçoit une 403. Cacher un bouton ne protège rien ; seul le contrôle sur le serveur compte.</li>
+      </ul>
+      <p class="retenu"><b>Retenu</b> Les trois protections reposent sur la même idée : ne jamais mélanger les données et le code.</p>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">02</span>Attaque de l'homme du milieu</h2>
+    <div class="corps">
+      <p>Un script Python fait jouer trois rôles sur la même machine : le poste d'un médecin, le portail de la clinique, et un espion placé entre les deux qui relaie tout ce qui passe. Le médecin envoie son identifiant et son mot de passe.</p>
+      <pre class="console"><span class="c"># Sans chiffrement</span>
+L'espion a vu 112 octets : b'POST /connexion HTTP/1.1\r\n\r\nidentifiant=dr.martin&amp;mot_de_pas'
+<span class="ok">b'Soleil-2026' True</span>
+b'Bienvenue' True
+
+<span class="c"># Avec TLS</span>
+L'espion a vu 3739 octets : b'\x16\x03\x01\x02\x00\x01\x00\x01\xfc\x03\x03\x16\xdb\x8a...'
+<span class="ok">b'Soleil-2026' False</span>
+b'Bienvenue' False
+b'portail.clinique-lfph.fr' True</pre>
+      <p>Sans chiffrement, l'espion lit le mot de passe. Avec TLS, il ne voit que des octets illisibles, et le poste vérifie le certificat du portail avant d'envoyer quoi que ce soit.</p>
+      <p>Un détail reste visible : le nom du serveur, envoyé en clair au début de la connexion pour choisir le bon certificat. L'espion sait donc à quel site on se connecte, mais pas ce qu'on y dit.</p>
+      <ul class="tech"><li>Python</li><li>socket</li><li>ssl</li><li>certificats</li></ul>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">03</span>Comptes bancaires testés</h2>
+    <div class="corps">
+      <p>Deux classes métier, un compte bancaire et un gestionnaire de comptes : dépôt, retrait dans la limite du découvert, intérêts, virement entre deux comptes. Chaque erreur a sa propre exception : montant invalide, solde insuffisant, compte inconnu, compte déjà existant.</p>
+      <pre class="console"><span class="c">&gt; mvn test</span>
+<span class="ok">[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0 -- in fr.sio.banque.CompteBancaireTest</span>
+[INFO] BUILD SUCCESS</pre>
+      <p>Une exception précise se teste : on vérifie qu'un retrait trop gros lève bien <code>SoldeInsuffisantException</code>, et pas une erreur quelconque.</p>
+      <ul class="tech"><li>Java</li><li>JUnit 5</li><li>Maven</li></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <span>Charles · BTS SIO SLAM</span>
+    <ul>
+      <li><a href="https://github.com/cacdcapij-pixel">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

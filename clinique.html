@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site de clinique · Charles</title>
+<meta name="description" content="Premier site PHP et MySQL réalisé en 1re année de BTS SIO SLAM : comptes, tableaux de bord, gestion des patients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="cadre">
+    <a class="marque" href="index.html">Charles</a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Projets</a>
+      <a href="tp.html">TP</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="perso.html">À côté</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cadre">
+
+  <p class="fil"><a href="index.html">Projets</a> / Site de clinique</p>
+
+  <div class="projet-tete">
+    <div>
+      <h1>Site de clinique</h1>
+      <p class="chapo">Mon premier site relié à une base de données, construit mission après mission en 1<sup>re</sup> année. C'est le point de départ du projet de pré-admission de 2<sup>e</sup> année.</p>
+    </div>
+    <dl class="fiche">
+      <div><dt>Cadre</dt><dd>Missions 8 et 9, 1<sup>re</sup> année</dd></div>
+      <div><dt>Période</dt><dd>Avril à mai 2026</dd></div>
+      <div><dt>Technique</dt><dd>PHP, PDO, MySQL, HTML/CSS, WAMP</dd></div>
+    </dl>
+  </div>
+
+  <div class="galerie grande">
+    <figure>
+      <a class="zoom" href="images/grand/cl-login.jpg"><img src="images/cl-login.jpg" alt="Page de connexion de l'espace professionnel" width="1200" height="750"></a>
+      <figcaption>Connexion de l'espace professionnel.</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="images/grand/cl-inscr.jpg"><img src="images/cl-inscr.jpg" alt="Formulaire d'inscription d'un professionnel" width="1200" height="750"></a>
+      <figcaption>Inscription d'un professionnel.</figcaption>
+    </figure>
+  </div>
+
+  <section class="article">
+    <h2><span class="num">01</span>Ce qu'il fait</h2>
+    <div class="corps">
+      <ul class="liste">
+        <li>Une seule page de connexion pour deux types de comptes : professionnels et patients.</li>
+        <li>Un tableau de bord pour chacun : le patient voit son dossier, le professionnel ses patients.</li>
+        <li>Enregistrement, modification et liste des patients ; gestion des professionnels réservée à l'administrateur.</li>
+        <li>Session vérifiée en haut de chaque page protégée.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">02</span>Faire évoluer une base</h2>
+    <div class="corps">
+      <p>À la mission 9, la table des patients devait recevoir le sexe, le numéro de sécurité sociale, les antécédents et le médecin référent. Plutôt que de recréer la base et de perdre les données, un script de migration ajoute seulement les colonnes manquantes et la clé étrangère vers le professionnel.</p>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2><span class="num">03</span>Avec le recul</h2>
+    <div class="corps">
+      <p>Les mots de passe des professionnels étaient comparés en clair. Le projet de 2<sup>e</sup> année traite ce point dès le départ, avec le hachage bcrypt et des droits par profil vérifiés sur chaque page.</p>
+      <p class="retenu"><b>Retenu</b> La sécurité se conçoit dès la première version. La rajouter après demande de reprendre chaque page.</p>
+    </div>
+  </section>
+
+  <nav class="suivant" aria-label="Projets">
+    <a href="gestmat.html"><span>Projet précédent</span><b>GestMat</b></a>
+    <a href="tp.html"><span>Ensuite</span><b>Travaux pratiques</b></a>
+  </nav>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <span>Charles · BTS SIO SLAM</span>
+    <ul>
+      <li><a href="https://github.com/cacdcapij-pixel">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
