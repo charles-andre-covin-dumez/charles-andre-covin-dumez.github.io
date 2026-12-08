@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réalisations · Charles-André Covin-Dumez</title>
+<meta name="description" content="Réalisations de Charles-André Covin-Dumez en BTS SIO SLAM : projets de formation et travaux pratiques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="cadre">
+    <a class="marque" href="index.html">Charles-André Covin-Dumez</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Accueil</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="realisations.html" aria-current="page">Réalisations</a>
+      <a href="stages.html">Stages</a>
+      <a href="veille.html">Veille</a>
+      <a class="a-part" href="perso.html">Projets perso</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cadre">
+
+  <div class="projet-tete">
+    <div>
+      <h1>Réalisations</h1>
+      <p class="chapo">Tout ce que j'ai produit dans le cadre du BTS : les projets, menés sur plusieurs semaines, puis les travaux pratiques, centrés chacun sur une notion.</p>
+    </div>
+    <dl class="fiche">
+      <div><dt>Projets</dt><dd>4, de la 1<sup>re</sup> à la 2<sup>e</sup> année</dd></div>
+      <div><dt>TP</dt><dd>3 séries</dd></div>
+    </dl>
+  </div>
+
+  <section class="bloc" id="projets">
+    <div class="bloc-tete">
+      <h2><span class="num">01</span>Projets de formation</h2>
+    </div>
+
+    <a class="une" href="lpfh.html">
+      <img src="images/lpfh-occupation.jpg" alt="Écran du taux d'occupation des chambres dans l'application de pré-admission" width="1200" height="750">
+      <div class="texte">
+        <span class="annee">Sept. – déc. 2026 · projet de groupe</span>
+        <h3>Pré-admission en clinique</h3>
+        <p>Application web pour une clinique : la secrétaire crée le dossier, le médecin remplit le volet médical, l'administration valide la prise en charge, l'informaticien gère les comptes. Cinq profils, un journal d'audit, 64 tests de recette automatiques.</p>
+        <ul class="tech"><li>PHP</li><li>MariaDB</li><li>Scrum</li><li>RGPD</li></ul>
+        <span class="lien-fleche">Voir le projet →</span>
+      </div>
+    </a>
+
+    <div class="rangees">
+      <a class="rangee" href="qrcode.html">
+        <img src="images/qr-style.jpg" alt="Générateur de QR code" width="1200" height="750" loading="lazy">
+        <div>
+          <h3>Générateur de QR code</h3>
+          <p>Logiciel de bureau qui crée un QR code et l'exporte en PDF mis en page. 51 tests unitaires.</p>
+          <ul class="tech"><li>Java</li><li>Swing</li><li>Maven</li><li>JUnit</li></ul>
+        </div>
+        <span class="annee">2026</span>
+      </a>
+      <a class="rangee" href="gestmat.html">
+        <img src="images/gm-liste.jpg" alt="Catalogue de l'application GestMat" width="1200" height="750" loading="lazy">
+        <div>
+          <h3>GestMat, prêt de matériel</h3>
+          <p>Catalogue du matériel prêté par le lycée, avec recherche et gestion par catégories. Bilan du module Symfony.</p>
+          <ul class="tech"><li>Symfony</li><li>Doctrine</li><li>Twig</li></ul>
+        </div>
+        <span class="annee">Déc. 2026</span>
+      </a>
+      <a class="rangee" href="clinique.html">
+        <img src="images/cl-login.jpg" alt="Page de connexion du site de clinique" width="1200" height="750" loading="lazy">
+        <div>
+          <h3>Site de clinique</h3>
+          <p>Premier site PHP avec base de données : comptes professionnels et patients, tableaux de bord, administration.</p>
+          <ul class="tech"><li>PHP</li><li>MySQL</li><li>HTML/CSS</li></ul>
+        </div>
+        <span class="annee">Printemps 2026</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="bloc" id="tp">
+    <div class="bloc-tete">
+      <h2><span class="num">02</span>Travaux pratiques</h2>
+      <a href="tp.html">Le détail des TP →</a>
+    </div>
+    <div class="rangees sans-image">
+      <a class="rangee" href="tp.html#symfony">
+        <div>
+          <h3>Bibliothèque en Symfony</h3>
+          <p>Six séances, du premier contrôleur à la sécurité : rôles, protection contre le XSS, le CSRF et l'injection SQL.</p>
+          <ul class="tech"><li>Symfony</li><li>Doctrine</li><li>Twig</li></ul>
+        </div>
+        <span class="annee">TP 3 à 8</span>
+      </a>
+      <a class="rangee" href="tp.html#tls">
+        <div>
+          <h3>Attaque de l'homme du milieu</h3>
+          <p>Un programme espion lit le mot de passe d'un médecin en clair, puis plus rien une fois la connexion chiffrée.</p>
+          <ul class="tech"><li>Python</li><li>TLS</li></ul>
+        </div>
+        <span class="annee">Sécurité</span>
+      </a>
+      <a class="rangee" href="tp.html#junit">
+        <div>
+          <h3>Comptes bancaires testés</h3>
+          <p>Deux classes métier et leurs exceptions, vérifiées par des tests unitaires.</p>
+          <ul class="tech"><li>Java</li><li>JUnit 5</li><li>Maven</li></ul>
+        </div>
+        <span class="annee">Tests</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <span>Charles-André Covin-Dumez · BTS SIO SLAM</span>
+    <ul>
+      <li><a href="https://github.com/charles-andre-covin-dumez">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

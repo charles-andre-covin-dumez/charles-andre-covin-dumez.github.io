@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Charles-André Covin-Dumez · Développeur</title>
-<meta name="description" content="Portfolio de Charles-André Covin-Dumez, étudiant en BTS SIO option SLAM : applications web métier, logiciels Java, tests et sécurité.">
+<title>Charles-André Covin-Dumez · Portfolio BTS SIO SLAM</title>
+<meta name="description" content="Portfolio de Charles-André Covin-Dumez, étudiant en BTS SIO option SLAM : parcours, réalisations, stages et veille technologique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,10 +16,12 @@
   <div class="cadre">
     <a class="marque" href="index.html">Charles-André Covin-Dumez</a>
     <nav aria-label="Pages">
-      <a href="index.html" aria-current="page">Projets</a>
-      <a href="tp.html">TP</a>
+      <a href="index.html" aria-current="page">Accueil</a>
       <a href="parcours.html">Parcours</a>
-      <a href="perso.html">À côté</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="stages.html">Stages</a>
+      <a href="veille.html">Veille</a>
+      <a class="a-part" href="perso.html">Projets perso</a>
     </nav>
   </div>
 </header>
@@ -34,68 +36,44 @@
     </div>
   </section>
 
-  <section class="bloc" id="projets">
+  <section class="bloc">
     <div class="bloc-tete">
-      <h2><span class="num">01</span>Projets de formation</h2>
+      <h2>Le portfolio</h2>
     </div>
+    <ul class="sommaire">
+      <li><a href="parcours.html"><span class="num">01</span><b>Parcours</b><p>Formation, compétences et outils.</p><span class="fleche">→</span></a></li>
+      <li><a href="realisations.html"><span class="num">02</span><b>Réalisations</b><p>Les projets et les travaux pratiques du BTS.</p><span class="fleche">→</span></a></li>
+      <li><a href="stages.html"><span class="num">03</span><b>Stages</b><p>Les périodes en entreprise : missions et bilan.</p><span class="fleche">→</span></a></li>
+      <li><a href="veille.html"><span class="num">04</span><b>Veille</b><p>Cybersécurité : articles suivis et lien avec mes projets.</p><span class="fleche">→</span></a></li>
+    </ul>
+  </section>
 
+  <section class="bloc">
+    <div class="bloc-tete">
+      <h2>Projet principal</h2>
+      <a href="realisations.html">Toutes les réalisations →</a>
+    </div>
     <a class="une" href="lpfh.html">
       <img src="images/lpfh-occupation.jpg" alt="Écran du taux d'occupation des chambres dans l'application de pré-admission" width="1200" height="750">
       <div class="texte">
         <span class="annee">Sept. – déc. 2026 · projet de groupe</span>
         <h3>Pré-admission en clinique</h3>
-        <p>Application web pour une clinique : la secrétaire crée le dossier, le médecin remplit le volet médical, l'administration valide la prise en charge, l'informaticien gère les comptes. Cinq profils, un journal d'audit, 64 tests de recette automatiques.</p>
+        <p>Application web pour une clinique : cinq profils aux droits séparés, un journal d'audit, 64 tests de recette automatiques.</p>
         <ul class="tech"><li>PHP</li><li>MariaDB</li><li>Scrum</li><li>RGPD</li></ul>
         <span class="lien-fleche">Voir le projet →</span>
       </div>
     </a>
-
-    <div class="rangees">
-      <a class="rangee" href="qrcode.html">
-        <img src="images/qr-style.jpg" alt="Générateur de QR code" width="1200" height="750" loading="lazy">
-        <div>
-          <h3>Générateur de QR code</h3>
-          <p>Logiciel de bureau qui crée un QR code et l'exporte en PDF mis en page. 51 tests unitaires.</p>
-          <ul class="tech"><li>Java</li><li>Swing</li><li>Maven</li><li>JUnit</li></ul>
-        </div>
-        <span class="annee">2026</span>
-      </a>
-      <a class="rangee" href="gestmat.html">
-        <img src="images/gm-liste.jpg" alt="Catalogue de l'application GestMat" width="1200" height="750" loading="lazy">
-        <div>
-          <h3>GestMat, prêt de matériel</h3>
-          <p>Catalogue du matériel prêté par le lycée, avec recherche et gestion par catégories. Bilan du module Symfony.</p>
-          <ul class="tech"><li>Symfony</li><li>Doctrine</li><li>Twig</li></ul>
-        </div>
-        <span class="annee">Déc. 2026</span>
-      </a>
-      <a class="rangee" href="clinique.html">
-        <img src="images/cl-login.jpg" alt="Page de connexion du site de clinique" width="1200" height="750" loading="lazy">
-        <div>
-          <h3>Site de clinique</h3>
-          <p>Premier site PHP avec base de données : comptes professionnels et patients, tableaux de bord, administration.</p>
-          <ul class="tech"><li>PHP</li><li>MySQL</li><li>HTML/CSS</li></ul>
-        </div>
-        <span class="annee">Printemps 2026</span>
-      </a>
-    </div>
   </section>
 
   <section class="bloc">
-    <div class="bloc-tete">
-      <h2><span class="num">02</span>Travaux pratiques</h2>
-      <a href="tp.html">Tous les TP →</a>
-    </div>
-    <div class="colonnes">
+    <a class="encart-perso" href="perso.html">
       <div>
-        <h3>Bibliothèque en Symfony</h3>
-        <p>Six séances, du premier contrôleur à la sécurité : rôles, protection contre le XSS, le CSRF et l'injection SQL.</p>
+        <span class="meta-ligne">Hors formation</span>
+        <b>Projets personnels</b>
+        <p>Applications, jeux et visuels faits sur mon temps libre, sans lien avec le BTS ni avec les stages.</p>
       </div>
-      <div>
-        <h3>Attaque de l'homme du milieu</h3>
-        <p>Un programme espion lit le mot de passe d'un médecin en clair, puis plus rien une fois la connexion chiffrée.</p>
-      </div>
-    </div>
+      <span class="fleche">→</span>
+    </a>
   </section>
 
 </main>

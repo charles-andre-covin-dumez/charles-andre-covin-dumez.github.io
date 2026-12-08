@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille · Charles-André Covin-Dumez</title>
+<meta name="description" content="Veille technologique de Charles-André Covin-Dumez, étudiant en BTS SIO SLAM : cybersécurité, santé, certificats, chaîne logicielle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="cadre">
+    <a class="marque" href="index.html">Charles-André Covin-Dumez</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Accueil</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="stages.html">Stages</a>
+      <a href="veille.html" aria-current="page">Veille</a>
+      <a class="a-part" href="perso.html">Projets perso</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cadre">
+
+  <div class="projet-tete">
+    <div>
+      <h1>Veille</h1>
+      <p class="chapo">Des articles de Le Monde Informatique qui touchent directement à ce que je développe : données de santé, certificats, dépendances logicielles. D'abord l'actualité récente, puis les affaires plus anciennes qui ont changé les pratiques.</p>
+    </div>
+    <dl class="fiche">
+      <div><dt>Thème</dt><dd>Cybersécurité</dd></div>
+      <div><dt>Source</dt><dd><a href="https://www.lemondeinformatique.fr/">Le Monde Informatique</a></dd></div>
+      <div><dt>Période</dt><dd>2014 à 2026</dd></div>
+    </dl>
+  </div>
+
+  <h2 class="partie"><span class="num">01</span>Actualité</h2>
+
+  <article class="article">
+    <h2><span class="num">30 nov. 2026</span>Santé</h2>
+    <div class="corps">
+      <h3 class="veille-titre"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-au-chu-de-bordeaux-30-go-de-donnees-voles">Cyberattaque au CHU de Bordeaux : 30 Go de données volés</a></h3>
+      <p>Une intrusion détectée le 23 novembre a permis de sortir environ 30 Go de données du système d'information du CHU. La plus grande partie vient d'un serveur de documents administratifs et juridiques, mais 2 Go proviennent du dossier patient informatisé. Le CHU a ouvert une cellule de crise, coupé certaines connexions avec ses partenaires, prévenu l'Anssi et la Cnil, et prévoit de contacter chaque patient concerné.</p>
+      <p class="retenu"><b>Lien avec mes projets</b> C'est le risque auquel répond le <a href="lpfh.html">projet de pré-admission</a> : chaque profil ne voit que ce qui le concerne, les données de santé sont réservées au médecin, et chaque consultation est inscrite dans un journal d'audit. Ce journal sert justement à établir le périmètre d'une fuite comme celle-ci.</p>
+    </div>
+  </article>
+
+  <article class="article">
+    <h2><span class="num">7 déc. 2026</span>Chiffrement</h2>
+    <div class="corps">
+      <h3 class="veille-titre"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/google-et-mozilla-accelerent-l-abandon-de-p-256-apres-l-alerte-de-la-nsa">Google et Mozilla accélèrent l'abandon de P-256 après l'alerte de la NSA</a></h3>
+      <p>P-256 est une courbe elliptique utilisée pour signer les certificats qui garantissent l'identité des sites en HTTPS. Après une alerte de la NSA sur des avancées en cryptanalyse, Chrome ne fera plus confiance, à partir du 15 mars 2027, aux autorités de certification qui l'utilisent. Les sites concernés afficheront une page d'avertissement. Un peu plus de la moitié des certificats émis en novembre 2026 contenaient une clé P-256.</p>
+      <p class="retenu"><b>Lien avec mes projets</b> Dans le <a href="tp.html">TP sur l'homme du milieu</a>, c'est le certificat du portail qui empêche l'espion de se faire passer pour lui. Cet article montre qu'un certificat valide aujourd'hui peut être refusé demain : il faut savoir avec quel algorithme il est signé et prévoir son renouvellement.</p>
+    </div>
+  </article>
+
+  <article class="article">
+    <h2><span class="num">26 nov. 2026</span>Développement</h2>
+    <div class="corps">
+      <h3 class="veille-titre"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/de-faux-tests-de-recrutement-ciblent-les-developpeurs-net-via-nuget">De faux tests de recrutement ciblent les développeurs .NET via NuGet</a></h3>
+      <p>Des attaquants envoient à des candidats de faux exercices techniques à réaliser chez soi. Le projet fourni dépend de paquets piégés, publiés sur NuGet, le gestionnaire de paquets de .NET : le code malveillant s'exécute dès la compilation, sur le poste du développeur. Socket a identifié 13 paquets en 28 versions, publiés de juillet à novembre 2026, après une première vague sur npm.</p>
+      <p class="retenu"><b>Lien avec mes projets</b> J'installe des dépendances avec Composer pour <a href="gestmat.html">Symfony</a> et avec Maven pour <a href="qrcode.html">Java</a>, et je chercherai bientôt un stage. Le réflexe à retenir : avant de compiler un projet reçu, regarder d'où viennent ses dépendances et ce que lance sa compilation.</p>
+    </div>
+  </article>
+
+  <h2 class="partie"><span class="num">02</span>Les affaires qui ont marqué</h2>
+
+  <article class="article">
+    <h2><span class="num">26 sept. 2022</span>Santé</h2>
+    <div class="corps">
+      <h3 class="veille-titre"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/2022-09-26-piratage-du-ch-sud-francilien-de-corbeil-essonnes-des-donnees-sensibles">Piratage du CH Sud Francilien de Corbeil-Essonnes : des données sensibles</a></h3>
+      <p>Dans la nuit du 21 août 2022, le groupe LockBit chiffre une partie du système informatique de l'hôpital et réclame une rançon de 10 millions de dollars, ramenée ensuite à 2 millions. L'hôpital refuse de payer. Le 23 septembre, les attaquants publient 11 Go de données, dont des numéros de sécurité sociale et des comptes-rendus d'examens de patients.</p>
+      <p class="retenu"><b>Lien avec mes projets</b> Le <a href="lpfh.html">projet de pré-admission</a> manipule exactement ce type de données. Cet exemple montre que le cloisonnement par profil ne suffit pas seul : il faut aussi limiter les données conservées, et savoir précisément qui a consulté quoi pour prévenir les patients concernés.</p>
+    </div>
+  </article>
+
+  <article class="article">
+    <h2><span class="num">30 déc. 2021</span>Java</h2>
+    <div class="corps">
+      <h3 class="veille-titre"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/2021-12-30-faille-log4j-fin-d-annee-sous-haute-tension-pour-les-administrateurs-it">Faille Log4j : fin d'année sous haute tension pour les administrateurs IT</a></h3>
+      <p>Log4j est une bibliothèque Java qui sert à écrire des journaux d'événements, présente dans un très grand nombre d'applications. La faille Log4Shell permettait de faire exécuter du code à distance en envoyant simplement un texte piégé qui finissait dans un journal. Les équipes informatiques ont passé les fêtes à chercher où la bibliothèque se cachait, souvent embarquée par une autre dépendance. La directrice de l'agence américaine de cybersécurité l'a qualifiée de faille la plus grave de sa carrière.</p>
+      <p class="retenu"><b>Lien avec mes projets</b> Le <a href="qrcode.html">générateur de QR code</a> et les <a href="tp.html#junit">TP JUnit</a> sont des projets Java gérés avec Maven, qui télécharge aussi les dépendances de mes dépendances. Savoir lister cet arbre complet, c'est ce qui a permis aux équipes de répondre à la question « suis-je concerné ? ».</p>
+    </div>
+  </article>
+
+  <article class="article">
+    <h2><span class="num">2 avril 2024</span>Open source</h2>
+    <div class="corps">
+      <h3 class="veille-titre"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/2024-04-02-des-distributions-linux-fragilisees-par-une-backdoor-dans-l-outil-xz">Des distributions Linux fragilisées par une backdoor dans l'outil XZ</a></h3>
+      <p>XZ est un outil de compression présent dans presque toutes les distributions Linux. Les versions 5.6.0 et 5.6.1 contenaient une porte dérobée, ajoutée en février 2024 directement dans le projet sur GitHub et cachée dans un faux fichier de test. Elle visait l'authentification d'OpenSSH, le service qui permet de se connecter à distance à un serveur. Red Hat, Fedora et Debian ont dû retirer les versions touchées.</p>
+      <p class="retenu"><b>Lien avec mes projets</b> Les paquets que j'installe avec Composer pour <a href="gestmat.html">Symfony</a> viennent eux aussi de projets ouverts maintenus par des bénévoles. Fixer les versions dans le fichier de verrouillage et ne pas monter de version sans raison réduit le risque de récupérer une version piégée.</p>
+    </div>
+  </article>
+
+  <article class="article">
+    <h2><span class="num">12 mai 2014</span>Chiffrement</h2>
+    <div class="corps">
+      <h3 class="veille-titre"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/2014-05-12-heartbleed-des-erreurs-dans-l-application-des-certificats-et-des-correctifs">Heartbleed : Des erreurs dans l'application des certificats et des correctifs</a></h3>
+      <p>Heartbleed, révélée le 7 avril 2014, est une faille d'OpenSSL, la bibliothèque qui assure le chiffrement HTTPS d'une grande partie du web. Elle permettait de lire la mémoire du serveur, et donc parfois sa clé privée. Un mois plus tard, selon Netcraft, 30 000 sites avaient bien remplacé leur certificat, mais en gardant la même clé privée compromise : ils restaient exposés à une attaque de l'homme du milieu. Certains avaient même migré vers une version d'OpenSSL non corrigée.</p>
+      <p class="retenu"><b>Lien avec mes projets</b> Le <a href="tp.html#tls">TP sur l'homme du milieu</a> repose sur un certificat qui prouve l'identité du serveur. Heartbleed montre que cette preuve ne vaut que si la clé privée reste secrète : après une fuite, il faut générer une nouvelle clé, pas seulement un nouveau certificat.</p>
+    </div>
+  </article>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <span>Charles-André Covin-Dumez · BTS SIO SLAM</span>
+    <ul>
+      <li><a href="https://github.com/charles-andre-covin-dumez">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

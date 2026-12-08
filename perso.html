@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>À côté des cours · Charles-André Covin-Dumez</title>
+<title>Projets personnels · Charles-André Covin-Dumez</title>
 <meta name="description" content="Projets personnels de Charles-André Covin-Dumez, menés en dehors du BTS SIO : applications, jeux et visuels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +16,12 @@
   <div class="cadre">
     <a class="marque" href="index.html">Charles-André Covin-Dumez</a>
     <nav aria-label="Pages">
-      <a href="index.html">Projets</a>
-      <a href="tp.html">TP</a>
+      <a href="index.html">Accueil</a>
       <a href="parcours.html">Parcours</a>
-      <a href="perso.html" aria-current="page">À côté</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="stages.html">Stages</a>
+      <a href="veille.html">Veille</a>
+      <a class="a-part" href="perso.html" aria-current="page">Projets perso</a>
     </nav>
   </div>
 </header>
@@ -28,20 +30,19 @@
 
   <div class="projet-tete">
     <div>
-      <h1>À côté des cours</h1>
+      <h1>Projets personnels</h1>
       <p class="chapo">Ce que je développe sur mon temps libre : des applications, des jeux, des outils d'IA qui tournent en local.</p>
     </div>
+    <dl class="fiche">
+      <div><dt>Cadre</dt><dd>Hors formation, hors stage</dd></div>
+    </dl>
   </div>
+
+  <p class="avertissement">Ces projets ne font partie ni du BTS ni des stages. Les réalisations de formation sont sur la page <a href="realisations.html">Réalisations</a>.</p>
 
   <section class="article">
     <h2><span class="num">01</span>Applications</h2>
     <div class="corps">
-      <article class="app">
-        <div class="app-tete"><h3>Fidélité Pizza</h3><span class="annee">2026</span></div>
-        <p>Application web de carte de fidélité pour une pizzeria. Comptes clients protégés par session, réinitialisation du mot de passe par jeton envoyé par courriel, petite API interne. La documentation et le consentement RGPD sont générés en PDF par un script Python.</p>
-        <p class="retenu"><b>Retenu</b> Concevoir le schéma de base avant le code, et traiter la sécurité des comptes dès le départ.</p>
-        <ul class="tech"><li>PHP</li><li>MySQL</li><li>Python</li></ul>
-      </article>
       <article class="app">
         <div class="app-tete"><h3>Mémoire pour IA locale</h3><span class="annee">2026</span></div>
         <p>Module qui donne une mémoire à long terme à un modèle de langage tournant sur la machine. Il stocke tout, mais ne renvoie au modèle que les cinq souvenirs liés à la question, grâce à une recherche hybride : sens (embeddings) et mots exacts (BM25), fusionnés par rang. Aucune dépendance externe, 31 tests.</p>

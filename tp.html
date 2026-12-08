@@ -16,15 +16,19 @@
   <div class="cadre">
     <a class="marque" href="index.html">Charles-André Covin-Dumez</a>
     <nav aria-label="Pages">
-      <a href="index.html">Projets</a>
-      <a href="tp.html" aria-current="page">TP</a>
+      <a href="index.html">Accueil</a>
       <a href="parcours.html">Parcours</a>
-      <a href="perso.html">À côté</a>
+      <a href="realisations.html" aria-current="page">Réalisations</a>
+      <a href="stages.html">Stages</a>
+      <a href="veille.html">Veille</a>
+      <a class="a-part" href="perso.html">Projets perso</a>
     </nav>
   </div>
 </header>
 
 <main class="cadre">
+
+  <p class="fil"><a href="realisations.html">Réalisations</a> / Travaux pratiques</p>
 
   <div class="projet-tete">
     <div>
@@ -33,7 +37,7 @@
     </div>
   </div>
 
-  <section class="article">
+  <section class="article" id="symfony">
     <h2><span class="num">01</span>Bibliothèque en Symfony</h2>
     <div class="corps">
       <p>Une même application de bibliothèque, enrichie à chaque séance du TP 3 au TP 8 : 86 livres, leurs auteurs et leurs genres.</p>
@@ -74,7 +78,7 @@
     </div>
   </section>
 
-  <section class="article">
+  <section class="article" id="tls">
     <h2><span class="num">02</span>Attaque de l'homme du milieu</h2>
     <div class="corps">
       <p>Un script Python fait jouer trois rôles sur la même machine : le poste d'un médecin, le portail de la clinique, et un espion placé entre les deux qui relaie tout ce qui passe. Le médecin envoie son identifiant et son mot de passe.</p>
@@ -94,7 +98,7 @@ b'portail.clinique-lfph.fr' True</pre>
     </div>
   </section>
 
-  <section class="article">
+  <section class="article" id="junit">
     <h2><span class="num">03</span>Comptes bancaires testés</h2>
     <div class="corps">
       <p>Deux classes métier, un compte bancaire et un gestionnaire de comptes : dépôt, retrait dans la limite du découvert, intérêts, virement entre deux comptes. Chaque erreur a sa propre exception : montant invalide, solde insuffisant, compte inconnu, compte déjà existant.</p>
@@ -105,6 +109,11 @@ b'portail.clinique-lfph.fr' True</pre>
       <ul class="tech"><li>Java</li><li>JUnit 5</li><li>Maven</li></ul>
     </div>
   </section>
+
+  <nav class="suivant" aria-label="Réalisations">
+    <a href="clinique.html"><span>Précédent</span><b>Site de clinique</b></a>
+    <a href="realisations.html"><span>Retour</span><b>Toutes les réalisations</b></a>
+  </nav>
 
 </main>
 
