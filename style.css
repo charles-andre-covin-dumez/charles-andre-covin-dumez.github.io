@@ -4,7 +4,7 @@
   --texte: #141413;
   --second: #63625d;
   --bord: #dcdbd5;
-  --accent: #e2481c;
+  --accent: #4f2a7a;
   --titre: "Bricolage Grotesque", system-ui, sans-serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -18,7 +18,7 @@
     --texte: #ecebe6;
     --second: #9d9c96;
     --bord: #2d2d2b;
-    --accent: #ff6b3d;
+    --accent: #9d74d0;
   }
 }
 
@@ -60,10 +60,29 @@ figure { margin: 0; }
   min-height: 64px;
 }
 .marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font: 700 1.25rem/1 var(--titre);
   letter-spacing: -0.02em;
   text-decoration: none;
 }
+.corbeau {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  transition: transform 0.3s;
+}
+.corbeau .oeil {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.15s;
+}
+.marque:hover .corbeau { transform: rotate(-8deg); }
+@media (prefers-color-scheme: dark) {
+  .corbeau { filter: brightness(2.3); }
+}
+.marque:hover .oeil { transform: scaleY(0.15); }
 .site nav {
   display: flex;
   gap: 4px 26px;
@@ -391,7 +410,7 @@ code {
   white-space: pre;
 }
 .console .c { color: #9d9c96; }
-.console .ok { color: #ff6b3d; }
+.console .ok { color: #b794e6; }
 
 .suivant {
   display: flex;
