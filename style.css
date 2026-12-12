@@ -79,6 +79,28 @@ figure { margin: 0; }
   transition: transform 0.15s;
 }
 .marque:hover .corbeau { transform: rotate(-8deg); }
+
+.envol {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--fond);
+  cursor: pointer;
+}
+.envol-oiseau {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.envol-oiseau .corbeau {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: none;
+  transform-origin: 50% 50%;
+}
 @media (prefers-color-scheme: dark) {
   .corbeau { filter: brightness(2.3); }
 }
